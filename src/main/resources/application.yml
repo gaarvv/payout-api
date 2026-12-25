@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: payout-api
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/payouts}
+    username: ${DATABASE_USER:payouts}
+    password: ${DATABASE_PASSWORD:payouts}
+  mvc:
+    problemdetails:
+      enabled: true
+  jackson:
+    deserialization:
+      # Without these, 10.5 or an unknown field could be accepted quietly. Neither is safe with money.
+      accept-float-as-int: false
+      fail-on-unknown-properties: true
+
+payouts:
+  worker:
+    enabled: true
+    poll-interval: 1s
+    # How long a worker owns a payout. Must be longer than the slowest bank call.
+    lease: 30s
+    # Wait after the first unclear bank reply. Doubles each time.
+    retry-delay: 2s
+    # After this many unclear replies, a person has to look at it.
+    max-attempts: 5
