@@ -51,4 +51,4 @@ stop an overspend or a second refund even if the code above them had a bug.
 
 ## Left out
 
-Login, a frontend, real bank integration, several currencies and an admin endpoint for `NEEDS_REVIEW`.
+Login, real bank integration, several currencies and an admin endpoint for `NEEDS_REVIEW`.

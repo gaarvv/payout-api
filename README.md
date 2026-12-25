@@ -4,6 +4,10 @@
 
 An API that pays money out of an account **once**, even when requests repeat, race each other or time out.
 
+**[Try the live demo](https://payout-api-xv6b.onrender.com)**: send 100 identical requests from your browser and watch the money move a single time. It runs on a free server that sleeps when nobody is using it, so the first visit can take a minute or more.
+
+[![The demo after 100 identical requests: one payout](docs/demo.png)](https://payout-api-xv6b.onrender.com)
+
 Built with Java 21, Spring Boot 4 and PostgreSQL. The bank is simulated, so every failure can be triggered on purpose.
 
 ## What it handles
@@ -29,6 +33,8 @@ You need Docker.
 ```bash
 docker compose up --build
 ```
+
+Open [localhost:8080](http://localhost:8080) for the demo page, or use the API directly.
 
 Create an account, add ₹1,000 and pay out ₹400. Amounts are in paise, so ₹1 is `100`.
 
@@ -106,8 +112,9 @@ You need Java 21, and Docker running.
 
 ## Limits
 
-- There is no login, so anyone who can reach the API can use it. Don't put it on the internet as it is.
+- There is no login, so anyone who can reach the API can use it. The live demo gets away with it because its money is pretend and its data is wiped on every restart.
 - It depends on the bank recognising a repeated reference. Without that, a lost reply can't be retried safely.
 - The simulated bank forgets past transfers when the app restarts.
 - Payouts in `NEEDS_REVIEW` have to be settled by hand in the database, because there is no admin endpoint.
+- The live demo keeps its database inside the app's container, to run on one free server. See [demo/Dockerfile](demo/Dockerfile). Real data needs a separate, backed-up database.
 - It uses a single currency, and the ledger endpoint has no paging.

@@ -15,6 +15,9 @@ Read the files in this order. It takes about 30 minutes.
    what each answer leads to.
 6. **[The tests](../src/test/java/io/github/gaarvv/payouts).** The test names describe the behaviour.
 
+The demo page is in [static](../src/main/resources/static). It's plain HTML, CSS and JavaScript that calls the same API as
+everyone else, so you can skip it if you're here for the backend.
+
 ## Try breaking it
 
 Make one change, run `./mvnw test`, see which test fails and work out why. Then undo it.

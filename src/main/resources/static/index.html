@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-note="repeat">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payout API: money that moves once</title>
+  <meta name="description" content="Send 100 identical payout requests at once and watch the money move a single time.">
+  <meta name="theme-color" content="#ffc53d">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/anek.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <section class="hero" aria-label="Try a failure">
+      <header class="bar">
+        <span class="name">Payout API</span>
+        <a href="https://github.com/gaarvv/payout-api">Read the code</a>
+      </header>
+
+      <div class="pitch">
+        <h1 id="headline"></h1>
+        <p id="story" class="story"></p>
+        <button id="run" type="button"></button>
+        <p id="result" class="result" role="status"></p>
+      </div>
+
+      <div class="stage">
+        <canvas id="rosette" aria-hidden="true"></canvas>
+        <div class="value">
+          <strong id="amount"></strong>
+          <span id="state"></span>
+        </div>
+      </div>
+
+      <fieldset class="notes" id="notes">
+        <legend>Choose what goes wrong</legend>
+      </fieldset>
+    </section>
+
+    <section class="record" aria-label="What happened">
+      <div class="events">
+        <h2>What happened</h2>
+        <p id="no-events" class="empty">Send a payout and each step shows up here as it happens.</p>
+        <ol id="events"></ol>
+      </div>
+      <div class="passbook">
+        <h2>Passbook</h2>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr><th scope="col">Entry</th><th scope="col">Withdrawn</th><th scope="col">Deposited</th><th scope="col">Balance</th></tr>
+            </thead>
+            <tbody id="ledger"></tbody>
+          </table>
+        </div>
+        <p id="ledger-note" class="empty">Every change to the balance gets a line. Nothing is ever edited or removed.</p>
+      </div>
+    </section>
+
+    <section class="rule" aria-label="How it works">
+      <div>
+        <h2 id="rule-title"></h2>
+        <p id="rule-text"></p>
+        <a id="rule-link">See it in the code</a>
+      </div>
+      <pre tabindex="0" aria-label="The code that does it"><code id="rule-code"></code></pre>
+    </section>
+  </main>
+
+  <footer>
+    <p>The money and the bank are pretend. The requests, the database and the races are real.</p>
+    <p>Java 21, Spring Boot and PostgreSQL. Accounts here are wiped whenever the server restarts.</p>
+  </footer>
+</body>
+</html>
